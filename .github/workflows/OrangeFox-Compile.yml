@@ -20,7 +20,7 @@ on:
       DEVICE_TREE:
         description: 'OrangeFox Device Tree'
         required: true
-        default: 'https://github.com/IQ-HARRY7/device_xiaomi_beryl_recovery.git'
+        default: 'https://github.com/SILENT-KERNEL404/device_xiaomi_beryl_recovery.git'
       DEVICE_TREE_BRANCH:
         description: 'OrangeFox Device Tree Branch'
         required: true
@@ -88,9 +88,10 @@ jobs:
       
     - name: Build Environment
       run: |
-        sudo apt install aria2 -y
-        git clone https://gitlab.com/OrangeFox/misc/scripts.git -b master
-        cd scripts
+        sudo apt-get update
+        sudo apt-get install aria2 -y
+        git clone https://gitlab.com/OrangeFox/misc/scripts.git -b master "${RUNNER_TEMP}/orangefox-scripts"
+        cd "${RUNNER_TEMP}/orangefox-scripts"
         sudo bash setup/android_build_env.sh
       
     - name: Set-up Manifest
