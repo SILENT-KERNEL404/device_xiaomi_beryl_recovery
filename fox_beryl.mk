@@ -106,5 +106,9 @@ OF_FORCE_DATA_FORMAT_F2FS := 1
 # Set this to 1 to include an addon for removing factory reset protection (FRP)
 OF_ENABLE_FRP_ADDON := 0
 
+# Disable AVB2 / vbmeta verity & verification
+OF_SUPPORT_VBMETA_AVB2_PATCHING := 1
+FOX_PATCH_VBMETA_FLAG := 1
+
 # Set to 1 to force the casefolding props to true. Useful for devices that shipped with Android 11+/FBEv2, where casefolding is always used
 OF_FORCE_CASEFOLDING := 1

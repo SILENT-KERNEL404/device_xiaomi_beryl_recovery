@@ -46,6 +46,8 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
     # Set Home directory as data/recovery/Fox ~
     export FOX_USE_DATA_RECOVERY_FOR_SETTINGS=1
     export FOX_USE_UPDATED_MAGISKBOOT=1
+    export FOX_PATCH_VBMETA_FLAG=1
+    export OF_SUPPORT_VBMETA_AVB2_PATCHING=1
     export FOX_COMPRESS_EXECUTABLES=1
 
     # Binaries & Tools
