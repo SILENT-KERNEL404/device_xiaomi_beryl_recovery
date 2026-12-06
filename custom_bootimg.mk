@@ -40,7 +40,7 @@ $(INSTALLED_VENDOR_BOOTIMAGE_TARGET): $(recovery_uncompressed_ramdisk) $(VENDOR_
 	@rm -rf "$(VENDOR_BOOT_PATCH_DIR)"
 	@mkdir -p "$(VENDOR_BOOT_PATCH_DIR)"
 	@cp -f "$(VENDOR_BOOT_STOCK)" "$(VENDOR_BOOT_PATCH_DIR)/stock.img"
-	@cd "$(VENDOR_BOOT_PATCH_DIR)" && "$(MAGISKBOOT)" unpack -n stock.img
+	@cd "$(VENDOR_BOOT_PATCH_DIR)" && { "$(MAGISKBOOT)" unpack -n stock.img; rc=$$?; [ $$rc -eq 0 ] || [ $$rc -eq 3 ]; }
 	@if [ -f "$(VENDOR_BOOT_PATCH_DIR)/bootconfig" ]; then \
 		sed -i 's/androidboot.selinux=enforcing/androidboot.selinux=permissive/g' "$(VENDOR_BOOT_PATCH_DIR)/bootconfig"; \
 		grep -q "androidboot.selinux=permissive" "$(VENDOR_BOOT_PATCH_DIR)/bootconfig" || echo "androidboot.selinux=permissive" >> "$(VENDOR_BOOT_PATCH_DIR)/bootconfig"; \
